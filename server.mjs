@@ -61,7 +61,7 @@ const inlineTypes = new Set(['png', 'jpg', 'jpeg', 'svg', 'gif', 'webp', 'avif',
   'pdf', 'mp4', 'webm', 'mp3', 'wav', 'ogg', 'm4a', 'flac']);
 const staticRoutes = new Map([
   ['/', 'index.html'], ['/library/', 'index.html'], ['/map.js', 'map.js'], ['/style.css', 'style.css'],
-  ['/projects/', 'projects.html'], ['/projects.js', 'projects.js'],
+  ['/projects/', 'projects.html'], ['/projects.js', 'projects.js'], ['/fullscreen.js', 'fullscreen.js'],
   ['/work/', 'prototype/index.html'],
   ...['simpleMindMap.esm.min.js', 'simpleMindMap.esm.min.css', 'themes.esm.min.js']
     .map(file => [`/vendor/${file}`, `prototype/vendor/${file}`]),
@@ -131,6 +131,7 @@ const server = http.createServer((req, res) => {
     const id = url.searchParams.get('id');
     let route = url.pathname;
     let projectFile;
+    let projectSlug;
     if (route.startsWith('/p/')) {
       const match = /^\/p\/([^/]+)(\/.*)?$/.exec(route);
       const slug = match?.[1];
@@ -141,6 +142,7 @@ const server = http.createServer((req, res) => {
         return res.end();
       }
       projectFile = project.file;
+      projectSlug = slug;
       route = match[2];
       if (!['/', '/api/coding', '/api/coding-detail', '/api/coding-file'].includes(route)) {
         return send(res, 404, {error: '项目页面不存在'});

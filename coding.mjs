@@ -11,8 +11,40 @@ const allowed = {
 };
 const extensions = new Map(Object.entries(allowed).flatMap(([kind, values]) =>
   values.split(' ').map(extension => [extension, kind])));
-const states = ['todo', 'doing', 'done'];
+const states = ['todo', 'doing', 'done', 'discarded'];
 const completionFields = ['input', 'output', 'verification', 'limitations'];
+const containers = new Set(['section', 'module', 'group', 'people', 'resources']);
+
+function isCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
+function visibleNodes(nodes, current) {
+  const byId = new Map(nodes.map(node => [node.id, node]));
+  const incoming = new Map();
+  for (const node of nodes) {
+    for (const id of node.related ?? []) {
+      if (!incoming.has(id)) incoming.set(id, []);
+      incoming.get(id).push(node.id);
+    }
+  }
+  const pending = nodes.filter(node => !containers.has(node.kind) || node.id === current ||
+    node.described || node.href || node.location || node.state ||
+    (node.kind !== 'resources' && node.kind !== 'people' && typeof node.summary === 'string' && node.summary.trim()))
+    .map(node => node.id);
+  const visible = new Set();
+  for (let i = 0; i < pending.length; i++) {
+    const id = pending[i];
+    if (visible.has(id)) continue;
+    visible.add(id);
+    const node = byId.get(id);
+    if (node.parent) pending.push(node.parent);
+    pending.push(...(incoming.get(id) ?? []));
+  }
+  return visible;
+}
 
 function readCompletion(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
@@ -64,6 +96,7 @@ export function openCoding(filename) {
     const id = parent ? `work:${ref}` : 'root';
     if (byRef.has(ref)) throw new Error(`节点标识重复：${ref}。同名节点可设置不同的 data.id。`);
     if (data.state && !states.includes(data.state)) throw new Error(`节点 ${title} 的状态无效`);
+    if (data.discardedOn !== undefined && !isCalendarDate(data.discardedOn)) throw new Error(`节点 ${title} 的废弃日期无效`);
     if (data.weight && !['core', 'opt'].includes(data.weight)) throw new Error(`节点 ${title} 的重要性无效`);
     byId.set(id, node);
     byRef.set(ref, id);
@@ -87,7 +120,8 @@ export function openCoding(filename) {
     nodes.push({id, parent, title, kind, summary: data.summary,
       role: kind === 'person' && typeof data.role === 'string' ? data.role : undefined, date: data.date,
       state: data.state ?? (kind === 'task' ? 'todo' : undefined), weight: data.weight,
-      level: data.level, gap: Boolean(data.gap), extension: file?.extension, described: Boolean(data.note),
+      discardedOn: data.state === 'discarded' ? data.discardedOn : undefined,
+      level: data.level, gap: Boolean(data.gap), extension: file?.extension, described: typeof data.note === 'string' && Boolean(data.note.trim()),
       href, location: data.file, aliases: data.url});
     const contacts = data.contacts && typeof data.contacts === 'object' && !Array.isArray(data.contacts)
       ? Object.entries(data.contacts).filter(([, value]) => typeof value === 'string' && value.trim()) : [];
@@ -109,8 +143,10 @@ export function openCoding(filename) {
     return null;
   }
 
-  const current = map.current ? lookup(map.current) : null;
-  if (map.current && !current) warnings.push(`当前位置「${map.current}」没有对应节点`);
+  const reported = map.current ? lookup(map.current) : null;
+  const current = byId.get(reported)?.data.state === 'discarded' ? null : reported;
+  if (map.current && !reported) warnings.push(`当前位置「${map.current}」没有对应节点`);
+  if (reported && !current) warnings.push(`当前位置「${map.current}」已废弃，请重新报位`);
   const nodeIndex = new Map(nodes.map(record => [record.id, record]));
   const assets = nodes.filter(record => record.location || record.href || ['document', 'design'].includes(record.kind));
   function alreadyBelow(child, ancestor) {
@@ -144,12 +180,22 @@ export function openCoding(filename) {
       detail.completion.evidence = [...evidence];
     }
   }
+  const visible = visibleNodes(nodes, current);
+  const shown = nodes.filter(record => visible.has(record.id));
+  for (const record of shown) {
+    const detail = details.get(record.id);
+    detail.related = detail.related.filter(id => visible.has(id));
+    if (record.related) record.related = detail.related;
+    if (detail.completion?.evidence) {
+      detail.completion.evidence = detail.completion.evidence.filter(id => visible.has(id));
+    }
+  }
   return {
     map, byId, lookup,
-    index: {nodes, sources: [], warnings, live: {current, updatedAt: map.updatedAt,
+    index: {nodes: shown, sources: [], warnings, live: {current, updatedAt: map.updatedAt,
       demo: map.demo === true, project: map.app || nodes[0].title}},
     detail(id) {
-      if (!details.has(id)) return null;
+      if (!visible.has(id)) return null;
       const result = {...details.get(id)};
       const file = this.file(id);
       if (file && ['md', 'txt', 'rst', 'csv', 'tsv'].includes(file.extension)) {
@@ -173,7 +219,7 @@ export function openCoding(filename) {
   };
 }
 
-function main([name, action, ref, value]) {
+function main([name, action, ref, value, date]) {
   if (!name || !['where', 'check', 'mark', 'state', 'add', 'complete'].includes(action)) {
     throw new Error('用法：node coding.mjs <work-map.json> where|check|mark <节点>|state <节点> <状态>|add <父节点> <新节点>|complete <节点> <完成记录 JSON>');
   }
@@ -189,15 +235,26 @@ function main([name, action, ref, value]) {
   const fd = fs.openSync(lock, 'wx');
   try {
     const view = openCoding(filename);
-    const node = view.byId.get(view.lookup(ref));
+    const id = view.lookup(ref);
+    const node = view.byId.get(id);
     if (!node) throw new Error(`节点不存在或名称不唯一：${ref}`);
+    if (node.data.state === 'discarded' && (action === 'mark' || action === 'complete')) {
+      throw new Error(`节点「${node.data.text}」已废弃，请先用 state 明确恢复其状态`);
+    }
     if (action === 'mark') {
       view.map.current = node.data.id ?? node.data.text;
       if (node.data.state !== 'done') node.data.state = 'doing';
     }
     if (action === 'state') {
-      if (!states.includes(value)) throw new Error('状态必须是 todo、doing 或 done');
+      if (!states.includes(value)) throw new Error(`状态必须是 ${states.join('、')}`);
+      if (date !== undefined && (value !== 'discarded' || !isCalendarDate(date))) {
+        throw new Error('废弃日期必须是有效的 YYYY-MM-DD，且仅用于 discarded 状态');
+      }
       node.data.state = value;
+      if (value === 'discarded') {
+        if (date) node.data.discardedOn = date;
+        if (view.lookup(view.map.current) === id) delete view.map.current;
+      } else delete node.data.discardedOn;
     }
     if (action === 'complete') {
       if (!value) throw new Error('请提供完成记录 JSON 文件');

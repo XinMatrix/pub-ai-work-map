@@ -397,6 +397,16 @@
                 }
               }
             ]
+          },
+          {
+            "data": {
+              "id": "training-plan",
+              "text": "训练计划",
+              "kind": "task",
+              "state": "discarded",
+              "discardedOn": "2026-11-05",
+              "note": "启动会上砍掉：本期只做记录和回看，不替人排计划。节点留着不删，说明当时为什么不做。"
+            }
           }
         ]
       },

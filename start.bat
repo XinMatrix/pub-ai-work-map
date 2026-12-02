@@ -6,5 +6,9 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-node server.mjs --open %*
+if "%~1"=="" (
+  node connect.mjs --dashboard --open
+) else (
+  node server.mjs --open %*
+)
 if errorlevel 1 pause

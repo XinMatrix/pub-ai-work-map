@@ -14,6 +14,15 @@
 
 ![完成记录](docs/screenshot-record.png)
 
+## 还能往回看
+
+- **按天回放**：把底下的滑杆拉回某一天，看到的是那天的样子——哪些节点当时还没做完、那天新增了什么。查「这一步是什么时候定的」不用翻记录。
+- **主线与待细化**：列出没做完的主线，和标了 `gap` 还没写清楚的需求、验收细节。点一条能复制带完整节点路径的话，直接交给正在干活的 AI。
+
+![按天回放](docs/screenshot-playback.png)
+
+项目多的时候，`/projects/` 会把它们并排摆出来，谁停在哪一步一眼能看到。视图可以全屏，AI 在跑的时候视角跟着它走，想翻别处就点「跟随 AI」暂停。
+
 ## 跑起来
 
 需要 Node.js 18 或更新版本，没有任何依赖。
@@ -61,6 +70,9 @@ node coding.mjs "path/to/work-map.json" mark "轨迹平滑"
 
 # 完成：写一条带输入、输出、验证方式的记录
 node coding.mjs "path/to/work-map.json" complete "轨迹平滑" record.json
+
+# 废弃：改过的方案不删，灰显并记下日期
+node coding.mjs "path/to/work-map.json" state "轨迹平滑" discarded 2026-11-05
 ```
 
 `record.json` 至少要三个字段：
@@ -108,7 +120,8 @@ node coding.mjs "path/to/work-map.json" complete "轨迹平滑" record.json
 | --- | --- | --- |
 | `id` | 任意唯一字符串 | 重名节点靠它区分 |
 | `kind` | `section` `people` `person` `meeting` `resources` `module` `task` `requirement` `decision` `design` `document` `repo` `history` | 决定图标和详情面板的排版 |
-| `state` | `todo` `doing` `done` | 待做 / 进行中 / 完成 |
+| `state` | `todo` `doing` `done` `discarded` | 待做 / 进行中 / 完成 / 废弃 |
+| `discardedOn` | `YYYY-MM-DD` | 废弃日期，回放时在那一天显示这次变化 |
 | `weight` | `core` `opt` | 主线 / 优化 |
 | `gap` | `true` | 标出还缺细节的节点，会进「待细化」列表 |
 | `file` | 相对地图文件的路径 | 挂附件 |
@@ -135,6 +148,7 @@ node coding.mjs "path/to/work-map.json" complete "轨迹平滑" record.json
 ```
 server.mjs           本机服务，只监听 127.0.0.1
 map.js / style.css   画布与交互
+fullscreen.js        全屏按钮（浏览器不给全屏时退化成扩展可视区）
 coding.mjs           读工作地图、报位、写完成记录、文件锁
 catalog.mjs          扫资料目录，建索引
 connect.mjs          把某个项目接入总控

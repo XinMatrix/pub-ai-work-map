@@ -4,9 +4,9 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
 export const dashboardPort = Number(process.env.WORK_MAP_PORT || 8917);
-const registryFile = path.resolve(process.env.WORK_MAP_REGISTRY
-  || fileURLToPath(new URL('./project-registry.json', import.meta.url)));
 const home = fileURLToPath(new URL('./', import.meta.url));
+const registryFile = path.resolve(process.env.WORK_MAP_REGISTRY
+  || path.join(home, 'project-registry.json'));
 // 登记表里的 file 可以是绝对路径，也可以是相对包目录的路径——后者才能跟着仓库走。
 const resolveFile = file => path.isAbsolute(file) ? file : path.resolve(home, file);
 const storeFile = file => file.startsWith(home)

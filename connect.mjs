@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
+import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {openCoding} from './coding.mjs';
@@ -62,29 +63,45 @@ async function connect() {
   throw new Error('项目总控未响应。可直接运行 server.mjs 检查启动错误。');
 }
 
+async function main([directory = '.', ...options]) {
+  if (directory === '--dashboard') {
+    if (options.some(option => option !== '--open')) throw new Error('项目总控只接受 --open 选项');
+    const url = `${await connect()}/projects/`;
+    if (options.includes('--open') && process.platform === 'win32') {
+      const browser = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', url], {
+        windowsHide: true, stdio: 'ignore',
+      });
+      await once(browser, 'spawn');
+      browser.unref();
+    }
+    console.log(url);
+    return;
+  }
+  let name;
+  let slug;
+  let initOnly = false;
+  for (let i = 0; i < options.length; i++) {
+    const option = options[i];
+    if (option === '--init-only') initOnly = true;
+    else if (option === '--slug' && options[i + 1]) slug = options[++i];
+    else if (!option.startsWith('--') && name === undefined) name = option;
+    else throw new Error(`未知参数：${option}`);
+  }
+  const root = fs.realpathSync(directory);
+  const filename = path.join(root, 'work-map.json');
+  const view = init(filename, name || path.basename(root));
+  const project = view.index.live.project;
+  if (initOnly) console.log(JSON.stringify({project, file: filename, url: null}));
+  else {
+    const entry = registerProject(filename, project, slug);
+    const origin = await connect();
+    console.log(JSON.stringify({project, file: filename, url: `${origin}/p/${entry.slug}/`, dashboard: `${origin}/projects/`}));
+  }
+}
+
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const [directory = '.', ...options] = process.argv.slice(2);
-    let name;
-    let slug;
-    let initOnly = false;
-    for (let i = 0; i < options.length; i++) {
-      const option = options[i];
-      if (option === '--init-only') initOnly = true;
-      else if (option === '--slug' && options[i + 1]) slug = options[++i];
-      else if (!option.startsWith('--') && name === undefined) name = option;
-      else throw new Error(`未知参数：${option}`);
-    }
-    const root = fs.realpathSync(directory);
-    const filename = path.join(root, 'work-map.json');
-    const view = init(filename, name || path.basename(root));
-    const project = view.index.live.project;
-    if (initOnly) console.log(JSON.stringify({project, file: filename, url: null}));
-    else {
-      const entry = registerProject(filename, project, slug);
-      const origin = await connect();
-      console.log(JSON.stringify({project, file: filename, url: `${origin}/p/${entry.slug}/`, dashboard: `${origin}/projects/`}));
-    }
+    await main(process.argv.slice(2));
   } catch (error) {
     console.error(error.cause?.message ?? error.message);
     process.exitCode = 1;
