@@ -1,0 +1,443 @@
+{
+  "_protocol": "work-map/1",
+  "app": "慢跑打卡",
+  "demo": true,
+  "updatedAt": "2026-12-02T03:00:00.000Z",
+  "current": "smoothing",
+  "root": {
+    "data": {
+      "text": "慢跑打卡",
+      "summary": "一个只做一件事的小程序：出门跑步，回来能看见自己跑成什么样。"
+    },
+    "children": [
+      {
+        "data": {
+          "id": "project-context",
+          "text": "项目概况",
+          "kind": "section",
+          "summary": "为什么做、给谁做、这期只做什么"
+        },
+        "children": [
+          {
+            "data": {
+              "id": "background",
+              "text": "背景与目标用途",
+              "kind": "section",
+              "summary": "跑步 App 都在做社交，我只想要一条干净的轨迹",
+              "note": "装了三个跑步 App，每次打开都要先过一遍广告和课程推荐。我要的是：点开、开始、跑完、看轨迹，四步。"
+            }
+          },
+          {
+            "data": {
+              "id": "users",
+              "text": "用户画像",
+              "kind": "section",
+              "summary": "每周跑两三次、不看配速只关心路线的人",
+              "note": "不是竞速跑者。他们关心的是「今天绕湖一圈用了多久」，不是每公里配速曲线。"
+            }
+          },
+          {
+            "data": {
+              "id": "scope",
+              "text": "本期只做记录和回看",
+              "kind": "decision",
+              "summary": "社交、训练计划、装备商城一律不做",
+              "note": "砍掉的三项都能以后加，但先加就会把「四步走完」这件事拖成十步。"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "id": "delivery",
+          "text": "交付与时间",
+          "kind": "section",
+          "summary": "做到什么算完、什么时候要"
+        },
+        "children": [
+          {
+            "data": {
+              "id": "acceptance",
+              "text": "验收标准",
+              "kind": "requirement",
+              "weight": "core",
+              "summary": "跑完一次，轨迹完整、距离误差小于 3%、能分享出去",
+              "note": "三条都要在真机上验，模拟器不算。",
+              "file": "materials/需求/验收清单.md"
+            }
+          },
+          {
+            "data": {
+              "id": "milestones",
+              "text": "里程碑",
+              "kind": "section",
+              "summary": "三版，每版一个能自己用的功能"
+            },
+            "children": [
+              {
+                "data": {
+                  "id": "v01",
+                  "text": "v0.1 能记一次跑步",
+                  "kind": "history",
+                  "state": "done",
+                  "date": "2026-11-08",
+                  "summary": "开始、结束、存一条记录",
+                  "completion": {
+                    "input": "只要求记下起止时间和总时长，轨迹可以先不画。",
+                    "output": "记录页能开始/结束，结束后写入本地一条记录，列表能看到。",
+                    "verification": "在小区里走了两圈，杀进程重开，记录还在；时间与手机秒表差 1 秒以内。",
+                    "limitations": "还没做暂停，中途停下会被算进总时长。"
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "v02",
+                  "text": "v0.2 能看历史",
+                  "kind": "history",
+                  "state": "done",
+                  "date": "2026-11-21",
+                  "summary": "按周列出跑过的次数和总距离",
+                  "completion": {
+                    "input": "要一眼看出这周跑了几次，不想翻列表。",
+                    "output": "首页顶部一条周视图，显示次数、总距离、最长一次。",
+                    "verification": "手动造了 12 条跨三周的数据，周切分和总和对得上。",
+                    "limitations": "跨周的那次跑步按开始时间归到上一周。"
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "v03",
+                  "text": "v0.3 能分享",
+                  "kind": "history",
+                  "state": "doing",
+                  "summary": "跑完生成一张带轨迹的卡片",
+                  "note": "卡片上只要四样：轨迹、距离、时长、日期。"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "data": {
+          "id": "people",
+          "text": "人员",
+          "kind": "people",
+          "summary": "三个人，各自负责一段"
+        },
+        "children": [
+          {
+            "data": {
+              "id": "zhang",
+              "text": "张野",
+              "kind": "person",
+              "role": "前端",
+              "summary": "小程序页面与地图组件",
+              "contacts": {
+                "邮箱": "zhang@example.com",
+                "微信": "zhang_demo"
+              },
+              "responsibilities": [
+                "记录页与历史页的交互",
+                "地图轨迹渲染与平滑",
+                "分享卡片的前端排版"
+              ]
+            }
+          },
+          {
+            "data": {
+              "id": "li",
+              "text": "李颖",
+              "kind": "person",
+              "role": "后端",
+              "summary": "账号、数据同步与分享链接",
+              "contacts": {
+                "邮箱": "li@example.com"
+              },
+              "responsibilities": [
+                "登录与本地数据上云",
+                "分享链接的短期签名",
+                "接口限流"
+              ]
+            }
+          },
+          {
+            "data": {
+              "id": "wang",
+              "text": "王磊",
+              "kind": "person",
+              "role": "设计",
+              "summary": "只出记录页和分享卡两版稿",
+              "contacts": {
+                "邮箱": "wang@example.com"
+              },
+              "responsibilities": [
+                "记录页的两种状态稿",
+                "分享卡片的版式"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "id": "meetings",
+          "text": "会议",
+          "kind": "section",
+          "summary": "开过两次，每次只解决一件事"
+        },
+        "children": [
+          {
+            "data": {
+              "id": "kickoff",
+              "text": "启动会 · 砍到三件事",
+              "kind": "meeting",
+              "date": "2026-11-05",
+              "summary": "确定只做记录、回看、分享",
+              "note": "会上原本列了 11 个功能，最后留 3 个。砍掉社交和训练计划的理由记在「本期范围」那条里。",
+              "file": "materials/会议/启动会纪要.md"
+            }
+          },
+          {
+            "data": {
+              "id": "review-1",
+              "text": "第一次评审 · 轨迹为什么抖",
+              "kind": "meeting",
+              "date": "2026-11-19",
+              "summary": "定位到采样频率和信号漂移两件事",
+              "note": "结论：采样从 5 秒一次调到 3 秒一次，进隧道后补点。平滑算法放到 v0.3 一起做。",
+              "file": "materials/会议/第一次评审.md"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "id": "development",
+          "text": "研发",
+          "kind": "module",
+          "summary": "四块：账号、记录、轨迹、分享"
+        },
+        "children": [
+          {
+            "data": {
+              "id": "auth",
+              "text": "登录注册",
+              "kind": "task",
+              "state": "done",
+              "summary": "微信授权登录，不收集手机号",
+              "completion": {
+                "input": "只要能拿到一个稳定的用户标识，能跨设备同步。",
+                "output": "微信一键登录，首次登录生成记录空间；不弹手机号授权。",
+                "verification": "两个微信号分别登录，数据互不可见；退出重进身份不变。",
+                "limitations": "换微信号后历史数据不迁移。"
+              }
+            }
+          },
+          {
+            "data": {
+              "id": "record",
+              "text": "跑步记录",
+              "kind": "module",
+              "summary": "开始、暂停、结束、存一条"
+            },
+            "children": [
+              {
+                "data": {
+                  "id": "start-stop",
+                  "text": "开始与结束",
+                  "kind": "task",
+                  "state": "done",
+                  "weight": "core",
+                  "summary": "一个按钮，按下开始，再按结束",
+                  "completion": {
+                    "input": "跑步时不想看复杂界面，只要一个能按的大按钮。",
+                    "output": "全屏计时页，底部一个圆形按钮，按下切换开始/结束。",
+                    "verification": "真机跑步 3 次，每次按钮响应在 100ms 内，结束后自动跳到保存页。",
+                    "limitations": "横屏下按钮位置还没适配。"
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "pause",
+                  "text": "暂停与继续",
+                  "kind": "task",
+                  "state": "todo",
+                  "gap": true,
+                  "summary": "等红灯时想停表，但不算进配速",
+                  "note": "还没定：暂停超过 10 分钟要不要自动结束这一次。"
+                }
+              },
+              {
+                "data": {
+                  "id": "auto-pause",
+                  "text": "停下自动暂停",
+                  "kind": "task",
+                  "state": "todo",
+                  "weight": "opt",
+                  "summary": "检测到静止 30 秒自动停表",
+                  "note": "容易误判，先看手动暂停够不够用。"
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "id": "track",
+              "text": "轨迹",
+              "kind": "module",
+              "summary": "采点、平滑、画线"
+            },
+            "children": [
+              {
+                "data": {
+                  "id": "gps-sampling",
+                  "text": "GPS 采样",
+                  "kind": "task",
+                  "state": "done",
+                  "summary": "3 秒一次，进入信号弱区补点",
+                  "completion": {
+                    "input": "5 秒一次时，转弯处会切角，直道看不出问题。",
+                    "output": "改为 3 秒一次；信号丢失超过 15 秒时标记断点，恢复后不连线。",
+                    "verification": "同一条 2.4 公里的路线跑两次，转弯处切角消失；隧道段正确断开。",
+                    "limitations": "电量消耗比之前高约两成。"
+                  }
+                }
+              },
+              {
+                "data": {
+                  "id": "smoothing",
+                  "text": "轨迹平滑",
+                  "kind": "task",
+                  "state": "doing",
+                  "weight": "core",
+                  "summary": "把抖动的点拉成一条顺的线",
+                  "note": "现在的做法是丢掉明显偏移的点，但停下来等红灯时会被误丢。要换成按速度阈值判断。"
+                }
+              },
+              {
+                "data": {
+                  "id": "map-layer",
+                  "text": "地图层",
+                  "kind": "task",
+                  "state": "todo",
+                  "summary": "轨迹底下垫一张简单的路网",
+                  "note": "先不接导航 SDK，用静态路网图，减少首屏等待。"
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "id": "stats",
+              "text": "数据统计",
+              "kind": "module",
+              "summary": "这周跑了多少、最快一次多快"
+            },
+            "children": [
+              {
+                "data": {
+                  "id": "week-chart",
+                  "text": "周视图",
+                  "kind": "task",
+                  "state": "todo",
+                  "gap": true,
+                  "summary": "一周七天，跑过的日子亮一格",
+                  "note": "还没定：是按日历周还是按最近七天滚动。"
+                }
+              },
+              {
+                "data": {
+                  "id": "pace",
+                  "text": "配速计算",
+                  "kind": "task",
+                  "state": "done",
+                  "summary": "每公里用时，扣掉暂停时间",
+                  "completion": {
+                    "input": "总时长除以总距离，一停表配速就崩。",
+                    "output": "按运动中的有效时长算，暂停不计入。",
+                    "verification": "对着操场四百米跑道跑 5 圈，手算配速与显示差 2 秒以内。",
+                    "limitations": "信号断点那段距离会被低估。"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "data": {
+              "id": "share",
+              "text": "分享",
+              "kind": "module",
+              "summary": "跑完生成一张能发出去的图"
+            },
+            "children": [
+              {
+                "data": {
+                  "id": "card",
+                  "text": "分享卡片",
+                  "kind": "task",
+                  "state": "doing",
+                  "weight": "core",
+                  "summary": "轨迹、距离、时长、日期，四样就够",
+                  "note": "卡片上不放二维码，发了像广告。"
+                }
+              },
+              {
+                "data": {
+                  "id": "poster",
+                  "text": "海报模板",
+                  "kind": "task",
+                  "state": "todo",
+                  "weight": "opt",
+                  "summary": "三套配色，按季节换",
+                  "note": "先不做，等卡片跑通再说。"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "data": {
+          "id": "decisions",
+          "text": "决策",
+          "kind": "section",
+          "summary": "定过的两件事，和它们换来了什么"
+        },
+        "children": [
+          {
+            "data": {
+              "id": "d-map",
+              "text": "不接导航 SDK，先用静态路网",
+              "kind": "decision",
+              "date": "2026-11-12",
+              "summary": "换来首屏 1 秒内打开",
+              "note": "代价是做不了实时路况，但跑步场景不需要。"
+            }
+          },
+          {
+            "data": {
+              "id": "d-local",
+              "text": "数据先存本地，登录只做身份",
+              "kind": "decision",
+              "date": "2026-11-06",
+              "summary": "断网也能跑，联网再同步",
+              "note": "代价是换手机要手动迁移一次。"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "id": "resources",
+          "text": "项目资料索引",
+          "kind": "resources",
+          "summary": "纪要、清单、需求稿都在这里"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "_protocol": "work-map/1",
+  "_说明": "AI 每做完一步，只改两个地方：把 current 换成正在动的那一格的名字；把那格对应的 state 改成 doing/done。其余不动。页面每 1.5 秒读一次这个文件，金点和标签自己会跟着走。",
+  "app": "PDF 匹配工具",
+  "updatedAt": "2026-12-02T08:42:33+08:00",
+  "current": "看返回码",
+  "root": {
+    "data": {
+      "text": "PDF 匹配工具",
+      "level": "项目",
+      "state": "doing"
+    },
+    "children": [
+      {
+        "data": {
+          "text": "项目定义 · 定基调",
+          "level": "定义层",
+          "state": "done"
+        },
+        "children": [
+          {
+            "data": {
+              "text": "定义",
+              "level": "定义层",
+              "state": "done"
+            }
+          },
+          {
+            "data": {
+              "text": "定位",
+              "level": "定义层",
+              "state": "done"
+            }
+          },
+          {
+            "data": {
+              "text": "所有者",
+              "level": "定义层",
+              "state": "done"
+            }
+          },
+          {
+            "data": {
+              "text": "目标",
+              "level": "定义层",
+              "state": "done"
+            }
+          },
+          {
+            "data": {
+              "text": "基本信息",
+              "level": "定义层",
+              "state": "done"
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "text": "前端",
+          "level": "模块层",
+          "state": "done"
+        },
+        "children": [
+          {
+            "data": {
+              "text": "前端页面",
+              "level": "功能层",
+              "weight": "core",
+              "state": "done",
+              "tag": [
+                {
+                  "text": "80%"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "text": "后端",
+          "level": "模块层",
+          "state": "doing"
+        },
+        "children": [
+          {
+            "data": {
+              "text": "PDF 上传",
+              "level": "功能层",
+              "weight": "core",
+              "state": "done",
+              "tag": [
+                {
+                  "text": "80%"
+                }
+              ]
+            },
+            "children": [
+              {
+                "data": {
+                  "text": "技术选型",
+                  "level": "执行层",
+                  "weight": "opt",
+                  "state": "done"
+                },
+                "children": [
+                  {
+                    "data": {
+                      "text": "对比上传库",
+                      "level": "执行层",
+                      "state": "done"
+                    },
+                    "children": [
+                      {
+                        "data": {
+                          "text": "读文档",
+                          "level": "执行层",
+                          "state": "done"
+                        }
+                      },
+                      {
+                        "data": {
+                          "text": "跑通 demo",
+                          "level": "执行层",
+                          "state": "done"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "data": {
+                      "text": "定下来",
+                      "level": "执行层",
+                      "state": "done"
+                    }
+                  }
+                ]
+              },
+              {
+                "data": {
+                  "text": "测试验证 API",
+                  "level": "执行层",
+                  "state": "doing"
+                },
+                "children": [
+                  {
+                    "data": {
+                      "text": "造一份测试 PDF",
+                      "level": "执行层",
+                      "state": "done"
+                    }
+                  },
+                  {
+                    "data": {
+                      "text": "跑通上传",
+                      "level": "执行层",
+                      "state": "doing"
+                    },
+                    "children": [
+                      {
+                        "data": {
+                          "text": "看返回码",
+                          "level": "执行层",
+                          "state": "doing"
+                        }
+                      },
+                      {
+                        "data": {
+                          "text": "压测并发",
+                          "level": "执行层",
+                          "weight": "opt",
+                          "state": "todo",
+                          "tag": [
+                            {
+                              "text": "20%"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "data": {
+              "text": "PDF 解析",
+              "level": "功能层",
+              "weight": "core",
+              "state": "todo",
+              "tag": [
+                {
+                  "text": "80%"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "data": {
+          "text": "算法",
+          "level": "模块层",
+          "state": "todo"
+        },
+        "children": [
+          {
+            "data": {
+              "text": "匹配逻辑",
+              "level": "功能层",
+              "weight": "core",
+              "state": "doing",
+              "tag": [
+                {
+                  "text": "80%"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "text": "加密",
+              "level": "参数层",
+              "weight": "opt",
+              "state": "todo",
+              "tag": [
+                {
+                  "text": "20%"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "text": "精准度",
+              "level": "参数层",
+              "weight": "opt",
+              "state": "todo",
+              "tag": [
+                {
+                  "text": "20%"
+                }
+              ]
+            }
+          },
+          {
+            "data": {
+              "text": "视觉细节",
+              "level": "参数层",
+              "state": "todo"
+            },
+            "children": [
+              {
+                "data": {
+                  "text": "按钮颜色",
+                  "level": "参数层",
+                  "weight": "opt",
+                  "state": "todo",
+                  "tag": [
+                    {
+                      "text": "20%"
+                    }
+                  ]
+                }
+              },
+              {
+                "data": {
+                  "text": "齿轮轮廓",
+                  "level": "参数层",
+                  "weight": "opt",
+                  "state": "todo",
+                  "tag": [
+                    {
+                      "text": "20%"
+                    }
+                  ]
+                }
+              },
+              {
+                "data": {
+                  "text": "间距",
+                  "level": "参数层",
+                  "weight": "opt",
+                  "state": "todo",
+                  "tag": [
+                    {
+                      "text": "20%"
+                    }
+                  ]
+                }
+              },
+              {
+                "data": {
+                  "text": "圆角",
+                  "level": "参数层",
+                  "weight": "opt",
+                  "state": "todo",
+                  "tag": [
+                    {
+                      "text": "20%"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "data": {
+          "text": "设计",
+          "level": "模块层",
+          "state": "todo"
+        },
+        "children": []
+      }
+    ]
+  }
+}

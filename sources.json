@@ -1,0 +1,7 @@
+{
+  "title": "资料",
+  "collections": [
+    {"id":"sample","under":"reference","title":"示例资料","path":"demo/jog-log/materials","groupBy":"topic"}
+  ],
+  "links": {}
+}

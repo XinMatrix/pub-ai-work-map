@@ -1,0 +1,41 @@
+{
+  "_protocol": "work-map/1",
+  "_说明": "AI 每做一步只改两处：current 换成正在动的那一格的名字；那一格 state 改成 doing/done。其余字段不要动。",
+  "app": "未命名项目",
+  "updatedAt": "",
+  "current": "未命名项目",
+  "root": {
+    "data": {
+      "text": "未命名项目",
+      "level": "项目",
+      "state": "doing"
+    },
+    "children": [
+      {
+        "data": { "text": "项目定义", "level": "定义层", "state": "todo" },
+        "children": [
+          { "data": { "text": "定义", "level": "定义层", "state": "todo" } },
+          { "data": { "text": "定位", "level": "定义层", "state": "todo" } },
+          { "data": { "text": "所有者", "level": "定义层", "state": "todo" } },
+          { "data": { "text": "目标", "level": "定义层", "state": "todo" } }
+        ]
+      },
+      {
+        "data": { "text": "前端", "level": "模块层", "state": "todo" },
+        "children": []
+      },
+      {
+        "data": { "text": "后端", "level": "模块层", "state": "todo" },
+        "children": []
+      },
+      {
+        "data": { "text": "算法", "level": "模块层", "state": "todo" },
+        "children": []
+      },
+      {
+        "data": { "text": "设计", "level": "模块层", "state": "todo" },
+        "children": []
+      }
+    ]
+  }
+}

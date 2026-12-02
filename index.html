@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AI 编码工作地图</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/map.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a id="brand" class="brand" href="/"><span id="brand-icon" class="logo" aria-hidden="true">A</span><span><span id="brand-title">AI 工作地图</span><small id="brand-subtitle">编码过程</small></span></a>
+    <div class="search">
+      <label class="search-field"><span class="magnifier" aria-hidden="true"></span><input id="query" type="search" autocomplete="off" placeholder="搜索文件或分组…" aria-label="搜索资料" aria-controls="results" aria-expanded="false"><kbd aria-hidden="true">/</kbd></label>
+      <div id="results" class="results" hidden></div>
+    </div>
+    <nav class="actions" aria-label="工具">
+      <button id="follow" type="button" aria-pressed="true">跟随 AI</button>
+      <button id="overview" type="button">主线与待细化</button>
+      <button id="project-files" type="button">项目资料</button>
+      <a href="/projects/">项目总控</a>
+      <a id="mode-switch" href="/" hidden>AI 工作地图</a>
+      <button id="refresh" type="button" hidden>刷新资料</button>
+    </nav>
+  </header>
+  <main>
+    <section class="workspace" aria-label="思维导图">
+      <nav id="trail" class="trail" aria-label="当前位置"></nav>
+      <div id="viewport" class="viewport" aria-label="导图画布">
+        <div id="world" class="world">
+          <div id="cards"></div>
+        </div>
+        <canvas id="lines" aria-hidden="true"></canvas>
+      </div>
+      <div class="map-tools">
+        <div class="zoom" aria-label="画布缩放">
+          <button id="smaller" type="button" aria-label="缩小">−</button>
+          <button id="fit" type="button" title="适应全部已展开节点" aria-label="适应画布"><span id="scale">100%</span></button>
+          <button id="larger" type="button" aria-label="放大">+</button>
+        </div>
+        <button id="show-detail" class="detail-trigger" type="button">查看详情</button>
+      </div>
+      <p class="map-hint">拖动空白处移动 · 滚轮缩放</p>
+    </section>
+    <aside id="sidebar" class="sidebar" aria-label="节点详情">
+      <div class="sidebar-top"><span id="panel-label">概览</span><button id="close-detail" type="button" aria-label="关闭详情">×</button></div>
+      <div id="detail" class="detail"></div>
+    </aside>
+  </main>
+  <footer><span id="status" role="status">正在读取工作地图…</span><span id="source-label">本机实时同步</span></footer>
+</body>
+</html>
